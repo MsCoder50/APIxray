@@ -7,10 +7,10 @@
 ## Screenshots
 
 <p align="center">
-  <img src="screenshots/1.png" width="45%" alt="APIxray Workspace" />
-  <img src="screenshots/2.png" width="45%" alt="API Route Discovery" />
-  <img src="screenshots/3.png" width="45%" alt="Parameter Extraction" />
-  <img src="screenshots/4.png" width="45%" alt="Response Viewer" />
+  <img src="screenshots/1.png" width="48%" alt="APIxray Welcome Screen" />
+  <img src="screenshots/2.png" width="48%" alt="APIxray Express Workspace and Response Viewer" />
+  <img src="screenshots/3.png" width="48%" alt="APIxray Side-by-Side Split Layout with FastAPI" />
+  <img src="screenshots/4.png" width="48%" alt="APIxray Request History Drawer" />
 </p>
 
 ---
@@ -22,12 +22,13 @@
 - **Smart Parameter Extraction:** Automatically extracts required query parameters, path variables (e.g., `:id`, `{item_id}`, `<int:user_id>`), and body fields (including Pydantic schemas and JSON payloads) using AST/Regex or advanced AI reasoning.
 - **Intelligent Port Switching:** Automatically pre-configures standard development ports based on the detected framework (`8000` for FastAPI, `5000` for Flask, `3000` for Next.js/Express).
 - **Flexible Request Methods:** Built-in dropdown selector supporting GET, POST, PUT, PATCH, DELETE, HEAD, and OPTIONS HTTP methods.
-- **Multi-View Response Display:** View API responses in three formats:
-  - **Raw** - Original response exactly as received
-  - **JSON** - Pretty-printed and formatted JSON with full syntax highlighting
-  - **HTML** - Renders HTML responses in a sandboxed iframe for visual inspection
-- **Modern Interface:** Built with Vite and Electron for a snappy, responsive UI.
-- **Cross-Platform:** Available for Windows (`.exe` setup) and Linux (`.deb` package).
+- **Multi-View Response Display:** Inspect API responses in four views:
+  - **Pretty** - Formatted JSON with syntax highlighting
+  - **Raw** - Original response body as received
+  - **Headers** - Full table of returned HTTP response headers
+  - **Preview** - Renders HTML responses inside a sandboxed iframe
+- **Fast, Clean Workspace:** Search and filter endpoints by method, group routes by source file, switch between top/bottom and side-by-side split layouts, copy requests as cURL, browse session request history, and reopen recent projects in one click.
+- **Cross-Platform:** Install on Linux via APT (`.deb`) or run on Windows (`.zip` portable / `.exe` setup).
 
 ---
 
@@ -88,7 +89,23 @@ graph TD
 
 ## Changelog
 
-### v2.1.1 (Latest)
+### v2.2.0 (Latest)
+
+**New Features:**
+- **Complete UI Redesign:** Cleaner dark theme with a welcome screen, recent projects list, resizable sidebar, and top/bottom or side-by-side split layouts.
+- **Better Route Sidebar:** Search endpoints (`Ctrl+K` or `/`), filter by HTTP method, and toggle between grouped-by-file and flat lists.
+- **Improved Request Builder:** Live count badges on tabs, enable/disable checkboxes, header presets (`Bearer Token`, `JSON Content-Type`, `X-API-Key`), JSON format/validation tools, and Copy as cURL.
+- **Upgraded Response Viewer:** Syntax-highlighted Pretty JSON, Raw view, response Headers table, sandboxed HTML Preview, byte size pill, word wrap toggle, copy button, and clearer error messages with a retry button.
+- **Request History Drawer:** View and restore the last 25 requests sent during your session.
+- **Keyboard Shortcuts & Toasts:** Added shortcuts (`Ctrl+Enter`, `Ctrl+K`, `Ctrl+O`, `Ctrl+L`, `Ctrl+\`, `?`, `Esc`) and non-blocking toast notifications replacing browser alerts.
+- **APT Repository for Linux:** Install and update `apixray` directly via `apt` from GitHub Pages (`https://mscoder50.github.io/APIxray/`).
+
+**Bug Fixes:**
+- Fixed stale parameter updates when switching between routes quickly.
+- Handled `ANY`, `ALL`, and `UNKNOWN` HTTP methods cleanly in the method selector.
+- Escaped dynamic route and parameter names when rendering the UI.
+
+### v2.1.1
 
 **New Features:**
 - **FastAPI Support:** Automatic discovery of FastAPI routes, APIRouter prefixes, path variables (`{param}`), function signature query params, and Pydantic request models (`BaseModel`).

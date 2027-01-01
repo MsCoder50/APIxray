@@ -4,174 +4,725 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>APIxray</title>
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Main CSS -->
-    <link rel="stylesheet" href="/src/index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/index.css" />
   </head>
   <body>
-    <div class="app-container">
-      
-      <!-- SIDEBAR -->
-      <aside class="sidebar">
-        <div class="sidebar-header">
-          <div style="display: flex; gap: 8px; width: 100%;">
-            <button id="btn-select-project" class="btn primary" style="flex: 1; padding: 8px 4px; font-size: 12px;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
-                <path d="M.54 3.87.5 3a2 2 0 0 1 2-2h3.672a2 2 0 0 1 1.414.586l.828.828A2 2 0 0 0 9.828 3h3.982a2 2 0 0 1 1.992 2.181l-.637 7A2 2 0 0 1 13.174 14H2.826a2 2 0 0 1-1.991-1.819l-.637-7a2 2 0 0 1 .342-1.31zM2.19 4a1 1 0 0 0-.996 1.09l.637 7a1 1 0 0 0 .995.91h10.348a1 1 0 0 0 .995-.91l.637-7A1 1 0 0 0 13.81 4H2.19zm4.69-1.707A1 1 0 0 0 6.172 2H2.5a1 1 0 0 0-1 .981l.006.139h12.988l-.004-.01A1 1 0 0 0 13.5 2H9.828a1 1 0 0 0-.707.293L8.293 3h-.586l-.828-.828z"/>
+    <div class="app-shell" id="app-shell">
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar" id="sidebar" aria-label="Project endpoints">
+        <div class="sidebar-brand">
+          <div class="brand-identity">
+            <img class="brand-logo" id="sidebar-brand-logo" alt="APIxray" />
+            <span class="brand-name">APIxray</span>
+          </div>
+          <div class="brand-actions">
+            <button
+              id="btn-rescan"
+              class="icon-btn hidden"
+              type="button"
+              title="Rescan project routes"
+              aria-label="Rescan project routes"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                <polyline points="21 3 21 9 15 9" />
               </svg>
-              Select Project
             </button>
-            <button id="btn-settings" class="btn secondary" style="padding: 8px; display: flex; align-items: center; justify-content: center;" title="AI Settings">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="3"></circle>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            <button
+              id="btn-settings"
+              class="icon-btn icon-btn-settings"
+              type="button"
+              title="AI Deep Scanning settings"
+              aria-label="AI Deep Scanning settings"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z" />
               </svg>
+              <span class="ai-dot hidden" id="ai-active-dot" aria-hidden="true"></span>
             </button>
           </div>
-          <div id="project-type-badge" class="badge hidden"></div>
         </div>
-        <div class="sidebar-content">
-          <ul id="route-list" class="route-list">
-            <!-- Dynamic Routes go here -->
-            <li class="empty-state">No project selected.</li>
-          </ul>
-        </div>
-      </aside>
 
-      <!-- MAIN AREA -->
-      <main class="main-area">
-        
-        <!-- REQUEST TOPBAR -->
-        <header class="request-topbar">
-          <div class="url-input-group">
-            <select id="request-method" class="method-dropdown">
-              <option value="GET">GET</option>
-              <option value="POST">POST</option>
-              <option value="PUT">PUT</option>
-              <option value="PATCH">PATCH</option>
-              <option value="DELETE">DELETE</option>
-              <option value="HEAD">HEAD</option>
-              <option value="OPTIONS">OPTIONS</option>
-            </select>
-            <input type="text" id="request-url" placeholder="Enter request URL (e.g. http://localhost:3000/api/...)" />
-            <button id="btn-send" class="btn primary">Send</button>
-          </div>
-        </header>
-
-        <!-- REQUEST CONFIGURATION -->
-        <section class="request-config">
-          <div class="tabs">
-            <button class="tab active" data-tab="params">Params</button>
-            <button class="tab" data-tab="path">Path Vars</button>
-            <button class="tab" data-tab="headers">Headers</button>
-            <button class="tab" data-tab="body">Body</button>
-          </div>
-          
-          <div class="tab-content-container">
-            <!-- Params Tab -->
-            <div id="tab-params" class="tab-pane active">
-              <div class="key-value-list" id="query-params-list">
-                <div class="empty-hint">No query parameters detected.</div>
-              </div>
-            </div>
-            
-            <!-- Path Tab -->
-            <div id="tab-path" class="tab-pane">
-              <div class="key-value-list" id="path-params-list">
-                <div class="empty-hint">No path variables detected.</div>
-              </div>
-            </div>
-            
-            <!-- Headers Tab -->
-            <div id="tab-headers" class="tab-pane">
-              <div class="key-value-list" id="headers-list">
-                <div class="kv-row">
-                  <input type="text" class="kv-key" placeholder="Key (e.g., Authorization)">
-                  <input type="text" class="kv-val" placeholder="Value (e.g., Bearer ...)">
-                  <button class="btn-remove">x</button>
-                </div>
-              </div>
-              <button id="btn-add-header" class="btn secondary mt-2">+ Add Header</button>
-            </div>
-            
-            <!-- Body Tab -->
-            <div id="tab-body" class="tab-pane">
-              <div class="body-options">
-                <label><input type="radio" name="bodyType" value="none" checked> None</label>
-                <label><input type="radio" name="bodyType" value="json"> raw (JSON)</label>
-                <label><input type="radio" name="bodyType" value="form"> auto-form (detected)</label>
-              </div>
-              
-              <!-- Auto Form fields (for detected params) -->
-              <div id="body-auto-form" class="key-value-list hidden mt-2"></div>
-              
-              <!-- Raw JSON editor -->
-              <textarea id="body-raw-json" class="json-editor hidden mt-2" placeholder="{&#10;  &#34;key&#34;: &#34;value&#34;&#10;}"></textarea>
-            </div>
-          </div>
-        </section>
-
-        <!-- RESPONSE VIEWER -->
-        <section class="response-viewer">
-          <header class="response-header">
-            <div style="display: flex; align-items: center; gap: 16px;">
-              <h3>Response</h3>
-              <div class="view-mode-buttons">
-                <button class="view-mode-btn active" data-mode="raw">Raw</button>
-                <button class="view-mode-btn" data-mode="json">JSON</button>
-                <button class="view-mode-btn" data-mode="html">HTML</button>
-              </div>
-            </div>
-            <div class="response-meta">
-              <span id="response-status" class="meta-item">Status: ---</span>
-              <span id="response-time" class="meta-item">Time: --- ms</span>
-            </div>
-          </header>
-          <div class="response-body">
-            <div id="response-raw" class="response-mode active">
-              <pre><code id="response-content">Hit Send to get a response...</code></pre>
-            </div>
-            <div id="response-json" class="response-mode">
-              <pre><code id="response-json-content">Hit Send to get a response...</code></pre>
-            </div>
-            <div id="response-html" class="response-mode">
-              <iframe id="response-html-frame" class="html-frame" sandbox="allow-same-origin allow-scripts allow-popups allow-forms" srcdoc="<html><head><style>body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; margin: 0; padding: 10px; background: #0f111a; color: #e2e8f0; }</style></head><body>Hit Send to get a response...</body></html>"></iframe>
-            </div>
-          </div>
-        </section>
-
-      </main>
-    </div>
-    
-    <!-- SETTINGS MODAL -->
-    <div id="settings-modal" class="modal hidden">
-      <div class="modal-content">
-        <h3>AI Configuration</h3>
-        <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 12px;">Enter your Google Gemini API Key to enable AI Deep Scanning.</p>
-        <div style="position: relative; width: 100%; margin-bottom: 16px;">
-          <input type="password" id="input-api-key" placeholder="AIzaSy..." class="kv-val" style="width: 100%; padding-right: 32px; height: 32px;" />
-          <button id="btn-toggle-api-key" type="button" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--text-secondary); padding: 0; display: flex; align-items: center; justify-content: center;">
-            <svg id="icon-eye" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
-              <circle cx="12" cy="12" r="3"></circle>
+        <!-- PROJECT SELECTOR / SUMMARY CARD -->
+        <div class="project-section">
+          <button id="btn-select-project" class="btn btn-primary btn-block" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
             </svg>
-            <svg id="icon-eye-off" class="hidden" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
-              <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
-              <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
-              <line x1="2" y1="2" x2="22" y2="22"></line>
+            Open Project
+          </button>
+
+          <div id="project-card" class="project-card hidden">
+            <div class="project-card-top">
+              <div class="project-card-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+                </svg>
+                <span id="project-name" class="project-name">project</span>
+              </div>
+              <button id="btn-switch-project" class="link-btn" type="button" title="Switch project folder">
+                Change
+              </button>
+            </div>
+            <div class="project-card-meta">
+              <span id="project-type-badge" class="fw-badge">EXPRESS</span>
+              <span id="project-route-count" class="route-count">0 routes</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEARCH & METHOD FILTERS -->
+        <div class="sidebar-controls hidden" id="sidebar-controls">
+          <div class="search-box">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="text"
+              id="route-search"
+              placeholder="Filter endpoints..."
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Filter endpoints"
+            />
+            <button id="btn-clear-search" class="search-clear hidden" type="button" aria-label="Clear search">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+            <kbd class="search-kbd" id="search-kbd">/</kbd>
+          </div>
+
+          <div class="filter-bar">
+            <div class="method-filters" id="method-filters" role="group" aria-label="Filter by HTTP method">
+              <button class="filter-pill active" data-method="ALL" type="button">All</button>
+              <button class="filter-pill" data-method="GET" type="button">GET</button>
+              <button class="filter-pill" data-method="POST" type="button">POST</button>
+              <button class="filter-pill" data-method="PUT" type="button">PUT</button>
+              <button class="filter-pill" data-method="PATCH" type="button">PATCH</button>
+              <button class="filter-pill" data-method="DELETE" type="button">DEL</button>
+            </div>
+            <button
+              id="btn-toggle-group"
+              class="icon-btn icon-btn-sm active"
+              type="button"
+              title="Toggle group by file"
+              aria-label="Toggle group by file"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="8" y1="6" x2="21" y2="6" />
+                <line x1="8" y1="12" x2="21" y2="12" />
+                <line x1="8" y1="18" x2="21" y2="18" />
+                <circle cx="4" cy="6" r="1" />
+                <circle cx="4" cy="12" r="1" />
+                <circle cx="4" cy="18" r="1" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ROUTE LIST -->
+        <div class="sidebar-content">
+          <div id="route-list" class="route-list" role="list">
+            <div class="sidebar-empty">
+              <p>Open a Next.js, Express, FastAPI, or Flask folder to list its API routes.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIDEBAR FOOTER -->
+        <div class="sidebar-footer">
+          <button id="scan-mode-btn" class="scan-mode-pill" type="button" title="Configure AI scanning">
+            <span class="status-dot" id="scan-mode-dot"></span>
+            <span id="scan-mode-label">Local Regex</span>
+          </button>
+          <button id="btn-shortcuts" class="icon-btn icon-btn-sm" type="button" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
             </svg>
           </button>
         </div>
-        <div style="display: flex; gap: 8px; justify-content: flex-end;">
-          <button id="btn-close-settings" class="btn secondary">Cancel</button>
-          <button id="btn-save-settings" class="btn primary">Save</button>
+      </aside>
+
+      <!-- SIDEBAR RESIZER -->
+      <div class="sidebar-resizer" id="sidebar-resizer" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+      <!-- MAIN AREA -->
+      <main class="main-area" id="main-area">
+        <!-- WELCOME SCREEN (shown initially before project or manual mode) -->
+        <section id="welcome-view" class="welcome-view">
+          <div class="welcome-card">
+            <img class="welcome-logo" id="welcome-brand-logo" alt="APIxray logo" />
+            <h1>APIxray</h1>
+            <p class="welcome-subtitle">
+              Point to your backend folder and APIxray discovers every endpoint, path variable, query param, and request body automatically.
+            </p>
+
+            <div class="welcome-actions">
+              <button id="welcome-open-project" class="btn btn-primary btn-lg" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+                </svg>
+                Open Project Folder
+              </button>
+              <button id="welcome-manual-request" class="btn btn-secondary btn-lg" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+                Manual Request
+              </button>
+            </div>
+
+            <div class="supported-frameworks">
+              <span class="fw-chip"><span class="fw-dot fw-dot-nextjs"></span>Next.js</span>
+              <span class="fw-chip"><span class="fw-dot fw-dot-express"></span>Express</span>
+              <span class="fw-chip"><span class="fw-dot fw-dot-fastapi"></span>FastAPI</span>
+              <span class="fw-chip"><span class="fw-dot fw-dot-flask"></span>Flask</span>
+            </div>
+
+            <div id="recent-projects-section" class="recent-projects hidden">
+              <div class="recent-label">Recent Projects</div>
+              <div id="recent-projects-list" class="recent-projects-list"></div>
+            </div>
+
+            <div class="welcome-steps">
+              <div class="step-item">
+                <span class="step-num">1</span>
+                <span>Open your project</span>
+              </div>
+              <div class="step-divider"></div>
+              <div class="step-item">
+                <span class="step-num">2</span>
+                <span>Pick a route</span>
+              </div>
+              <div class="step-divider"></div>
+              <div class="step-item">
+                <span class="step-num">3</span>
+                <span>Send &amp; inspect</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ACTIVE WORKSPACE -->
+        <div id="workspace-view" class="workspace-view hidden">
+          <!-- REQUEST TOPBAR -->
+          <header class="request-topbar">
+            <button
+              id="btn-toggle-sidebar"
+              class="icon-btn"
+              type="button"
+              title="Toggle sidebar (Ctrl+\)"
+              aria-label="Toggle sidebar"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <line x1="9" y1="3" x2="9" y2="21" />
+              </svg>
+            </button>
+
+            <div class="omnibar">
+              <div class="method-select-wrap">
+                <select id="request-method" class="method-select" aria-label="HTTP method">
+                  <option value="GET">GET</option>
+                  <option value="POST">POST</option>
+                  <option value="PUT">PUT</option>
+                  <option value="PATCH">PATCH</option>
+                  <option value="DELETE">DELETE</option>
+                  <option value="HEAD">HEAD</option>
+                  <option value="OPTIONS">OPTIONS</option>
+                </select>
+              </div>
+              <input
+                type="text"
+                id="request-url"
+                placeholder="http://localhost:3000/api/..."
+                spellcheck="false"
+                autocomplete="off"
+                aria-label="Request URL"
+              />
+              <button
+                id="btn-copy-curl"
+                class="icon-btn omnibar-action"
+                type="button"
+                title="Copy request as cURL"
+                aria-label="Copy request as cURL"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="4 17 10 11 4 5" />
+                  <line x1="12" y1="19" x2="20" y2="19" />
+                </svg>
+              </button>
+              <button id="btn-send" class="btn btn-primary btn-send" type="button" title="Send request (Ctrl+Enter)">
+                <span class="send-label">Send</span>
+                <svg class="send-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+                <span class="spinner hidden" id="send-spinner" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="topbar-actions">
+              <button
+                id="btn-toggle-layout"
+                class="icon-btn"
+                type="button"
+                title="Switch split layout (top/bottom or side-by-side)"
+                aria-label="Switch split layout"
+              >
+                <svg id="icon-layout-horizontal" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <line x1="12" y1="3" x2="12" y2="21" />
+                </svg>
+                <svg id="icon-layout-vertical" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <line x1="3" y1="12" x2="21" y2="12" />
+                </svg>
+              </button>
+              <button
+                id="btn-history"
+                class="icon-btn icon-btn-history"
+                type="button"
+                title="Request history"
+                aria-label="Request history"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                <span class="history-badge hidden" id="history-badge">0</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- ROUTE CONTEXT BAR -->
+          <div class="route-context-bar hidden" id="route-meta-info">
+            <span class="context-file" id="route-file-badge" title="">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+              <span id="route-file-text"></span>
+            </span>
+            <div class="route-meta-actions">
+              <span class="detect-badge" id="route-detect-badge">Local</span>
+              <button id="btn-redetect-params" class="link-btn" type="button" title="Re-run parameter detection for this route">
+                Re-detect
+              </button>
+            </div>
+          </div>
+
+          <!-- SPLIT WORKBENCH -->
+          <div class="workbench layout-vertical" id="workbench">
+            <!-- REQUEST CONFIG PANE -->
+            <section class="request-pane" id="request-pane" aria-label="Request configuration">
+              <div class="pane-tabs" role="tablist">
+                <button class="tab active" data-tab="params" role="tab" aria-selected="true" type="button">
+                  Params
+                  <span class="tab-count hidden" id="count-params">0</span>
+                </button>
+                <button class="tab" data-tab="path" role="tab" aria-selected="false" type="button">
+                  Path Vars
+                  <span class="tab-count hidden" id="count-path">0</span>
+                </button>
+                <button class="tab" data-tab="headers" role="tab" aria-selected="false" type="button">
+                  Headers
+                  <span class="tab-count hidden" id="count-headers">0</span>
+                </button>
+                <button class="tab" data-tab="body" role="tab" aria-selected="false" type="button">
+                  Body
+                  <span class="tab-dot hidden" id="dot-body" aria-hidden="true"></span>
+                </button>
+              </div>
+
+              <div class="tab-content-container">
+                <!-- Params Tab -->
+                <div id="tab-params" class="tab-pane active" role="tabpanel">
+                  <div class="pane-section-head">
+                    <span class="pane-section-title">Query Parameters</span>
+                    <button id="btn-add-param" class="btn btn-ghost btn-sm" type="button">
+                      + Add Param
+                    </button>
+                  </div>
+                  <div class="kv-table-head hidden" id="params-table-head">
+                    <span class="kv-col-check"></span>
+                    <span>Key</span>
+                    <span>Value</span>
+                    <span class="kv-col-act"></span>
+                  </div>
+                  <div class="key-value-list" id="query-params-list">
+                    <div class="empty-hint">No query parameters detected. Add one manually if needed.</div>
+                  </div>
+                </div>
+
+                <!-- Path Vars Tab -->
+                <div id="tab-path" class="tab-pane" role="tabpanel">
+                  <div class="pane-section-head">
+                    <div class="pane-title-group">
+                      <span class="pane-section-title">Path Variables</span>
+                      <span class="pane-helper">Replaced automatically inside <code>:id</code>, <code>{id}</code>, or <code>&lt;id&gt;</code></span>
+                    </div>
+                    <button id="btn-add-path-var" class="btn btn-ghost btn-sm" type="button">
+                      + Add Variable
+                    </button>
+                  </div>
+                  <div class="kv-table-head hidden" id="path-table-head">
+                    <span class="kv-col-check"></span>
+                    <span>Variable</span>
+                    <span>Value</span>
+                    <span class="kv-col-act"></span>
+                  </div>
+                  <div class="key-value-list" id="path-params-list">
+                    <div class="empty-hint">No path variables detected for this endpoint.</div>
+                  </div>
+                </div>
+
+                <!-- Headers Tab -->
+                <div id="tab-headers" class="tab-pane" role="tabpanel">
+                  <div class="pane-section-head">
+                    <div class="pane-title-group">
+                      <span class="pane-section-title">Request Headers</span>
+                      <div class="preset-chips">
+                        <button class="preset-chip" data-preset="bearer" type="button">+ Bearer Token</button>
+                        <button class="preset-chip" data-preset="json" type="button">+ JSON Content-Type</button>
+                        <button class="preset-chip" data-preset="apikey" type="button">+ X-API-Key</button>
+                      </div>
+                    </div>
+                    <button id="btn-add-header" class="btn btn-ghost btn-sm" type="button">
+                      + Add Header
+                    </button>
+                  </div>
+                  <div class="kv-table-head" id="headers-table-head">
+                    <span class="kv-col-check"></span>
+                    <span>Header</span>
+                    <span>Value</span>
+                    <span class="kv-col-act"></span>
+                  </div>
+                  <div class="key-value-list" id="headers-list"></div>
+                </div>
+
+                <!-- Body Tab -->
+                <div id="tab-body" class="tab-pane" role="tabpanel">
+                  <div class="body-toolbar">
+                    <div class="segmented-control" role="radiogroup" aria-label="Request body type">
+                      <label class="seg-option">
+                        <input type="radio" name="bodyType" value="none" checked />
+                        <span>None</span>
+                      </label>
+                      <label class="seg-option">
+                        <input type="radio" name="bodyType" value="form" />
+                        <span>Form Fields</span>
+                      </label>
+                      <label class="seg-option">
+                        <input type="radio" name="bodyType" value="json" />
+                        <span>Raw JSON</span>
+                      </label>
+                    </div>
+
+                    <div class="body-actions" id="body-form-actions">
+                      <button id="btn-form-to-json" class="btn btn-ghost btn-sm hidden" type="button" title="Convert fields to raw JSON editor">
+                        Edit as JSON
+                      </button>
+                      <button id="btn-add-body-field" class="btn btn-ghost btn-sm hidden" type="button">
+                        + Add Field
+                      </button>
+                    </div>
+
+                    <div class="body-actions hidden" id="body-json-actions">
+                      <span class="json-status hidden" id="json-validation-status">Valid JSON</span>
+                      <button id="btn-format-json" class="btn btn-ghost btn-sm" type="button">Format</button>
+                      <button id="btn-clear-json" class="btn btn-ghost btn-sm" type="button">Clear</button>
+                    </div>
+                  </div>
+
+                  <div id="body-none-hint" class="empty-hint">
+                    This request has no body payload. Switch to <strong>Form Fields</strong> or <strong>Raw JSON</strong> to send data.
+                  </div>
+
+                  <div id="body-form-wrapper" class="hidden">
+                    <div class="kv-table-head hidden" id="body-table-head">
+                      <span class="kv-col-check"></span>
+                      <span>Field</span>
+                      <span>Value</span>
+                      <span class="kv-col-act"></span>
+                    </div>
+                    <div id="body-auto-form" class="key-value-list"></div>
+                  </div>
+
+                  <textarea
+                    id="body-raw-json"
+                    class="json-editor hidden"
+                    spellcheck="false"
+                    placeholder='{&#10;  "key": "value"&#10;}'
+                    aria-label="Raw JSON body"
+                  ></textarea>
+                </div>
+              </div>
+            </section>
+
+            <!-- WORKBENCH RESIZER -->
+            <div class="workbench-resizer" id="workbench-resizer" role="separator" aria-label="Resize request and response panels"></div>
+
+            <!-- RESPONSE VIEWER PANE -->
+            <section class="response-pane" id="response-pane" aria-label="Response viewer">
+              <header class="response-header">
+                <div class="response-header-left">
+                  <h2 class="response-title">Response</h2>
+                  <div class="view-mode-buttons" role="tablist" aria-label="Response view mode">
+                    <button class="view-mode-btn active" data-mode="pretty" role="tab" type="button">Pretty</button>
+                    <button class="view-mode-btn" data-mode="raw" role="tab" type="button">Raw</button>
+                    <button class="view-mode-btn" data-mode="headers" role="tab" type="button">
+                      Headers
+                      <span class="tab-count hidden" id="count-resp-headers">0</span>
+                    </button>
+                    <button class="view-mode-btn" data-mode="html" role="tab" type="button">Preview</button>
+                  </div>
+                </div>
+
+                <div class="response-header-right">
+                  <div class="response-meta" id="response-meta">
+                    <span id="response-status" class="status-pill status-idle">---</span>
+                    <span id="response-time" class="meta-pill">--- ms</span>
+                    <span id="response-size" class="meta-pill hidden">0 B</span>
+                  </div>
+                  <div class="response-tools">
+                    <button
+                      id="btn-wrap-toggle"
+                      class="icon-btn icon-btn-sm active"
+                      type="button"
+                      title="Toggle word wrap"
+                      aria-label="Toggle word wrap"
+                    >
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <path d="M3 12h15a3 3 0 1 1 0 6h-4" />
+                        <polyline points="16 16 14 18 16 20" />
+                        <line x1="3" y1="18" x2="10" y2="18" />
+                      </svg>
+                    </button>
+                    <button
+                      id="btn-copy-response"
+                      class="icon-btn icon-btn-sm"
+                      type="button"
+                      title="Copy response body"
+                      aria-label="Copy response body"
+                    >
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </header>
+
+              <div class="response-body" id="response-body">
+                <!-- Empty state -->
+                <div id="response-empty" class="response-state">
+                  <div class="state-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                    </svg>
+                  </div>
+                  <p class="state-title">Ready to send</p>
+                  <p class="state-desc">Press <kbd>Send</kbd> or <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to inspect status, timing, headers, and body.</p>
+                </div>
+
+                <!-- Loading state -->
+                <div id="response-loading" class="response-state hidden">
+                  <span class="spinner spinner-lg" aria-hidden="true"></span>
+                  <p class="state-title">Sending request...</p>
+                  <p class="state-desc" id="response-loading-url"></p>
+                </div>
+
+                <!-- Error state -->
+                <div id="response-error" class="response-state hidden">
+                  <div class="error-card">
+                    <div class="error-card-title">Request Failed</div>
+                    <div class="error-card-msg" id="response-error-msg">Network error</div>
+                    <p class="error-card-hint" id="response-error-hint">
+                      Make sure your local backend server is running and reachable at this URL and port.
+                    </p>
+                    <button id="btn-retry-request" class="btn btn-secondary btn-sm" type="button">Retry Request</button>
+                  </div>
+                </div>
+
+                <!-- Response Views -->
+                <div id="response-pretty" class="response-mode hidden">
+                  <pre class="code-view wrap-lines"><code id="response-pretty-content"></code></pre>
+                </div>
+                <div id="response-raw" class="response-mode hidden">
+                  <pre class="code-view wrap-lines"><code id="response-raw-content"></code></pre>
+                </div>
+                <div id="response-headers" class="response-mode hidden">
+                  <table class="headers-table">
+                    <thead>
+                      <tr>
+                        <th>Header</th>
+                        <th>Value</th>
+                      </tr>
+                    </thead>
+                    <tbody id="response-headers-body"></tbody>
+                  </table>
+                </div>
+                <div id="response-html" class="response-mode hidden">
+                  <iframe
+                    id="response-html-frame"
+                    class="html-frame"
+                    sandbox="allow-forms allow-popups"
+                    title="HTML Response Preview"
+                  ></iframe>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- HISTORY DRAWER -->
+    <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+    <aside id="history-drawer" class="history-drawer hidden" aria-label="Request history">
+      <div class="drawer-header">
+        <h3>Request History</h3>
+        <div class="drawer-header-actions">
+          <button id="btn-clear-history" class="link-btn" type="button">Clear</button>
+          <button id="btn-close-history" class="icon-btn icon-btn-sm" type="button" aria-label="Close history">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="history-list" class="history-list">
+        <div class="empty-hint">Requests you send in this session will appear here.</div>
+      </div>
+    </aside>
+
+    <!-- AI SETTINGS MODAL -->
+    <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <span class="modal-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z" />
+              </svg>
+            </span>
+            <h3 id="settings-modal-title">AI Deep Scanning</h3>
+          </div>
+          <button id="btn-close-settings-x" class="icon-btn icon-btn-sm" type="button" aria-label="Close modal">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <p class="modal-desc">
+          Optionally connect a Google Gemini API key to map complex project layouts and trace imported schemas for deeper parameter extraction.
+        </p>
+
+        <div class="ai-status-banner" id="ai-status-banner">
+          <span class="status-dot" id="ai-modal-dot"></span>
+          <span id="ai-modal-status-text">Using fast local regex scanning</span>
+        </div>
+
+        <label class="field-label" for="input-api-key">Gemini API Key</label>
+        <div class="password-field">
+          <input
+            type="password"
+            id="input-api-key"
+            placeholder="AIzaSy..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="btn-toggle-api-key" class="icon-btn icon-btn-sm password-toggle" type="button" aria-label="Toggle API key visibility">
+            <svg id="icon-eye" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <svg id="icon-eye-off" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+              <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+              <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+              <line x1="2" y1="2" x2="22" y2="22" />
+            </svg>
+          </button>
+        </div>
+        <p class="field-hint">Stored locally on this device only. Leave empty to use offline regex scanning.</p>
+
+        <div class="modal-footer">
+          <button id="btn-clear-api-key" class="btn btn-danger-ghost hidden" type="button">Remove Key</button>
+          <div class="modal-footer-right">
+            <button id="btn-close-settings" class="btn btn-secondary" type="button">Cancel</button>
+            <button id="btn-save-settings" class="btn btn-primary" type="button">Save</button>
+          </div>
         </div>
       </div>
     </div>
+
+    <!-- KEYBOARD SHORTCUTS MODAL -->
+    <div id="shortcuts-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="shortcuts-modal-title">
+      <div class="modal-content modal-sm">
+        <div class="modal-header">
+          <h3 id="shortcuts-modal-title">Keyboard Shortcuts</h3>
+          <button id="btn-close-shortcuts" class="icon-btn icon-btn-sm" type="button" aria-label="Close shortcuts">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div class="shortcuts-list">
+          <div class="shortcut-row">
+            <span>Send request</span>
+            <span><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span>
+          </div>
+          <div class="shortcut-row">
+            <span>Filter endpoints</span>
+            <span><kbd>Ctrl</kbd>+<kbd>K</kbd> or <kbd>/</kbd></span>
+          </div>
+          <div class="shortcut-row">
+            <span>Open project folder</span>
+            <span><kbd>Ctrl</kbd>+<kbd>O</kbd></span>
+          </div>
+          <div class="shortcut-row">
+            <span>Focus URL bar</span>
+            <span><kbd>Ctrl</kbd>+<kbd>L</kbd></span>
+          </div>
+          <div class="shortcut-row">
+            <span>Toggle sidebar</span>
+            <span><kbd>Ctrl</kbd>+<kbd>\</kbd></span>
+          </div>
+          <div class="shortcut-row">
+            <span>Show shortcuts</span>
+            <span><kbd>?</kbd></span>
+          </div>
+          <div class="shortcut-row">
+            <span>Close modal / drawer</span>
+            <span><kbd>Esc</kbd></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
     <script type="module" src="/src/renderer.js"></script>
   </body>
 </html>

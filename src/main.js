@@ -28,7 +28,10 @@ const createWindow = () => {
 
   const mainWindow = new BrowserWindow({
     width: 1280,
-    height: 720,
+    height: 760,
+    minWidth: 920,
+    minHeight: 560,
+    backgroundColor: '#090c12',
     icon: appIcon,
     title: "APIxray",
     autoHideMenuBar: true,
