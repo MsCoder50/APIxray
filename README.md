@@ -114,11 +114,40 @@ graph TD
 
 ---
 
-## Downloads & Releases
+## Downloads & Installation
 
-Pre-compiled binaries are available for Windows and Linux:
+### Linux (APT - Debian / Ubuntu)
+
+**Quick install (recommended):**
+```bash
+curl -fsSL https://mscoder50.github.io/APIxray/install.sh | bash
+```
+
+**Manual APT repository setup:**
+```bash
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://mscoder50.github.io/APIxray/apt/apixray.gpg | sudo tee /etc/apt/keyrings/apixray.gpg >/dev/null
+echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/apixray.gpg] https://mscoder50.github.io/APIxray/apt stable main" | sudo tee /etc/apt/sources.list.d/apixray.list >/dev/null
+sudo apt update && sudo apt install apixray
+```
+
+Once added, future releases update through standard APT commands:
+```bash
+sudo apt update && sudo apt upgrade apixray
+```
+
+To uninstall APIxray and remove the repository:
+```bash
+sudo apt remove apixray
+sudo rm -f /etc/apt/sources.list.d/apixray.list /etc/apt/keyrings/apixray.gpg
+```
+
+### Direct Downloads
+
+Pre-compiled binaries are available for Windows and Linux on GitHub Releases:
 
 - **[Windows (.exe) Setup Installer](https://github.com/MsCoder50/APIxray/releases/latest)**
+- **[Windows (.zip) Portable](https://github.com/MsCoder50/APIxray/releases/latest)**
 - **[Linux (.deb) Package](https://github.com/MsCoder50/APIxray/releases/latest)**
 
 ---

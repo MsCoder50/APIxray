@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>APIxray APT Repository</title>
+    <style>
+      :root {
+        --bg: #090c12;
+        --surface: #111622;
+        --input: #0a0e16;
+        --border: rgba(148, 163, 184, 0.16);
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #3b82f6;
+        --cyan: #22d3ee;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+        background:
+          radial-gradient(ellipse 60% 40% at 50% -10%, rgba(59, 130, 246, 0.14), transparent 70%),
+          var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 20px;
+        line-height: 1.6;
+      }
+      main {
+        width: 100%;
+        max-width: 760px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 32px;
+      }
+      h1 {
+        font-size: 26px;
+        letter-spacing: -0.02em;
+        margin-bottom: 6px;
+      }
+      .subtitle {
+        color: var(--muted);
+        font-size: 14px;
+        margin-bottom: 24px;
+      }
+      h2 {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--cyan);
+        margin: 22px 0 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      pre {
+        background: var(--input);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 14px 16px;
+        overflow-x: auto;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12.5px;
+        line-height: 1.6;
+        color: #e2e8f0;
+      }
+      .links {
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>APIxray APT Repository</h1>
+      <p class="subtitle">
+        Install and update APIxray on Debian, Ubuntu, and APT-based Linux distributions (amd64).
+      </p>
+
+      <h2>Quick Install</h2>
+      <pre>curl -fsSL https://mscoder50.github.io/APIxray/install.sh | bash</pre>
+
+      <h2>Manual APT Setup</h2>
+      <pre>sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://mscoder50.github.io/APIxray/apt/apixray.gpg | sudo tee /etc/apt/keyrings/apixray.gpg >/dev/null
+echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/apixray.gpg] https://mscoder50.github.io/APIxray/apt stable main" | sudo tee /etc/apt/sources.list.d/apixray.list >/dev/null
+sudo apt update && sudo apt install apixray</pre>
+
+      <h2>Update / Uninstall</h2>
+      <pre># Update
+sudo apt update && sudo apt upgrade apixray
+
+# Uninstall
+sudo apt remove apixray
+sudo rm -f /etc/apt/sources.list.d/apixray.list /etc/apt/keyrings/apixray.gpg</pre>
+
+      <div class="links">
+        <a href="https://github.com/MsCoder50/APIxray">GitHub Repository</a>
+        <a href="https://github.com/MsCoder50/APIxray/releases/latest">Latest Releases (Windows &amp; Linux)</a>
+        <a href="./apt/apixray.asc">GPG Public Key (.asc)</a>
+      </div>
+    </main>
+  </body>
+</html>
